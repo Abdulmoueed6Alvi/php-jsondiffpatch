@@ -384,6 +384,10 @@ class DiffPatcher
                 );
             }
             $this->dmp = new \DiffMatchPatch\DiffMatchPatch();
+            // jsondiffpatch uses the JavaScript diff-match-patch, which works with
+            // 32-bit integers; the PHP port defaults to 64. The limit decides how much
+            // context a patch carries, so match it to get the same deltas.
+            $this->dmp->Match_MaxBits = 32;
         }
         return $this->dmp;
     }
